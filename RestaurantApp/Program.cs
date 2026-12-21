@@ -17,6 +17,8 @@ namespace RestaurantApp
             Console.WriteLine("pongsakorn hong no.11");
             Console.WriteLine("tiw"); 
             Console.WriteLine("tiw");
+            Console.WriteLine("pongsakorn hongsiri no.11");
+            Console.WriteLine("tiw");
             Console.WriteLine("thanawat chantawat no.4");
             Console.WriteLine("Dingdome");
             Console.WriteLine("Dingdome");
@@ -58,6 +60,37 @@ namespace RestaurantApp
             if (!found)
             {
                 Console.WriteLine("ไม่พบร้านอาหารที่มีคะแนน 4.5 ขึ้นไป");
+            
+            {
+                if (restaurants == null || restaurants.Count == 0)
+                {
+                    Console.WriteLine("ไม่พบข้อมูลร้านอาหารในระบบ");
+                    return;
+                }
+
+                
+                Restaurant maxRestaurant = restaurants[0];
+                Restaurant minRestaurant = restaurants[0];
+
+                
+                foreach (var item in restaurants)
+                {
+                    if (item.Rate > maxRestaurant.Rate)
+                    {
+                        maxRestaurant = item;
+                    }
+
+                    if (item.Rate < minRestaurant.Rate)
+                    {
+                        minRestaurant = item;
+                    }
+                }
+
+                
+                Console.WriteLine("=== สรุปข้อมูลร้านอาหาร ===");
+                Console.WriteLine($"ร้านคะแนนสูงสุด: {maxRestaurant.Name} (คะแนน: {maxRestaurant.Rate})");
+                Console.WriteLine($"ร้านคะแนนต่ำสุด: {minRestaurant.Name} (คะแนน: {minRestaurant.Rate})");
+
             }
         }
     }
