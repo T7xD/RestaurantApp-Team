@@ -15,8 +15,10 @@ namespace RestaurantApp
             Console.WriteLine("pattanan mullamom no.10");
             Console.WriteLine("kang");
             Console.WriteLine("pongsakorn hong no.11");
+            Console.WriteLine("tiw"); 
             Console.WriteLine("tiw");
             Console.WriteLine("thanawat chantawat no.4");
+            Console.WriteLine("Dingdome");
             Console.WriteLine("Dingdome");
 
             
@@ -26,6 +28,8 @@ namespace RestaurantApp
             new Restaurant(2, "Donglaishun Hot Pot", "Hot Pot", 4.6),
             new Restaurant(3, "Din Tai Fung", "Taiwanese Cuisine", 4.7)
         };
+            bool found = false;
+
             Console.WriteLine("Enter Name Restaruants");
             string Name = Console.ReadLine();
             Console.WriteLine("Enter Type");
@@ -42,8 +46,18 @@ namespace RestaurantApp
 
 
             foreach (var item in restaurants)
+
             {
-                Console.WriteLine($"{item.Name} Type:{item.Type} -- {item.Rate}");
+                if (item.Rate >= 4.5)
+                {
+                    Console.WriteLine($"{item.Name} Type:{item.Type} -- {item.Rate}");
+                    found = true;
+                }
+            }
+
+            if (!found)
+            {
+                Console.WriteLine("ไม่พบร้านอาหารที่มีคะแนน 4.5 ขึ้นไป");
             }
         }
     }
@@ -61,5 +75,6 @@ namespace RestaurantApp
             this.Type = type;
             this.Rate = rate;
         }
+        
     }
 }
